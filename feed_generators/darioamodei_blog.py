@@ -38,6 +38,8 @@ def parse_article(html, url, title):
     soup = BeautifulSoup(html, "html.parser")
     date_element = soup.select_one(".post-date")
     if date_element is None:
+        date_element = soup.select_one("time[datetime]")
+    if date_element is None:
         raise ValueError(f"Missing publication date: {url}")
     source_date = date_element.get_text(" ", strip=True)
     # The source supplies months only. RSS needs a day; disclose the normalization.
